@@ -40,16 +40,42 @@ app.use(express.static('public'))
 
 
 
-app.post('/about', (req,res) => {
-	res.status(201);
-	res.json(req.body);
+app.post('/api/login', async (req,res) => {
+	const username = req.body.username;
+	const password = req.body.password;
+	
+	try {
+		if (null == username || null == password){
+			res.status(400)
+			res.send("Please fill the required fields.")
+			return
+		}
+		const storedData = dbq.getUser(username)
+		if (storedData != null){
+			const validatePassword = await verifyPassword(storedData.password, password)
+			if (validatePassword){
+				res.status(200)
+				res.send("Login Success.")
+			}else {
+				res.status(401)
+				res.send("Invalid username or password.")
+			}
+		}else {
+			res.status(401)
+			res.send("Invalid username or password.")
+		}
+	}catch (err) {
+		res.status(500)
+		console.log("500: ", err.message)
+		res.send("500: Internal server error")
+	}
 });
 
 app.post('/api/register', async (req, res) => {
 	const username = req.body.username;
 	const password = req.body.password;
 	if (null == username || null == password){
-		res.status(406)
+		res.status(400)
 		res.send("Please fill the required fields.")
 	}else if (password.length < 12 ){
 		res.status(406)

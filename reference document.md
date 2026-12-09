@@ -191,14 +191,14 @@ This is to prevent input of duplicate entries like same ID or same email address
 
 **Tasks**
 
-- \[ \] Research the difference between **hashing**, **encryption**, and **encoding**
-- \[ \] Choose a password hashing library and install it
-- \[ \] Create a `POST /api/register` endpoint
-- \[ \] Validate input: required fields, minimum password length, reasonable username format
-- \[ \] Hash the password before saving it
-- \[ \] Return a clear error if the username is already taken
-- \[ \] Never return the password or hash in any response
-- \[ \] Open the database and confirm the stored value is not readable as the original password
+- ~~\[ \] Research the difference between~~ **~~hashing~~**<!-- -->~~,~~ **~~encryption~~**<!-- -->~~, and~~ **~~encoding~~**
+- ~~\[ \] Choose a password hashing library and install it~~
+- ~~\[ \] Create a~~ ~~`POST /api/register`~~ ~~endpoint~~
+- ~~\[ \] Validate input: required fields, minimum password length, reasonable username format~~
+- ~~\[ \] Hash the password before saving it~~
+- ~~\[ \] Return a clear error if the username is already taken~~
+- ~~\[ \] Never return the password or hash in any response~~
+- ~~\[ \] Open the database and confirm the stored value is not readable as the original password~~
 
 **Concepts to look up**
 
@@ -209,6 +209,8 @@ This is to prevent input of duplicate entries like same ID or same email address
 **Done when:** registering the same password for two different users produces two different stored hashes.
 
 **Reflection:** If your database leaked tomorrow, what would an attacker see, and why is that better than plain text?
+
+They can only see the hashed text for password so its better than plain text as they need to compare the hashed password with a plain text.
 
 ---
 

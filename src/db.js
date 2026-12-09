@@ -39,7 +39,7 @@ export function getAllUsers() {
 
 // READ (one)
 export function getUser(username) {
-	return db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+	return db.prepare('SELECT username,password FROM users WHERE username = ?').get(username);
 }
 
 // UPDATE
