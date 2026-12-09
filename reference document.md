@@ -234,7 +234,9 @@ They can only see the hashed text for password so its better than plain text as 
 
 **Done when:** all four test cases behave correctly when called with `curl` or Postman.
 
-**Reflection:** Where exactly does the credential check happen, in the browser or on the server? Why does that matter?
+**Reflection:** Where exactly does the credential check happen, in the browser or on the server? Why does that matter? 
+
+It happens in the server. And this is to hide and protect the process from malicious people
 
 ---
 
