@@ -109,29 +109,43 @@ app.post('/api/login', async (req,res) => {
 
 
 app.post('/api/register', async (req, res) => {
-	const username = req.body.username;
-	const password = req.body.password;
-	if (invalidUsername(username) || null == password){
-		res.status(400)
-		res.send("Please fill the required fields.")
-	}else if (password.length < minPasswordLength  && password.length > maxPasswordLength){
-		res.status(406)
-		res.send('406: Password must be between 12 to 64 characters.');
-	}else if (username.length > maxUsernameLength){
-		res.status(406)
-		res.send('406: Username can only have ${maxUsernameLength} characters.');
-	}
-	else if (null != dbq.getUser(username)){
-		res.status(406)
-		res.send('406: Username is already taken.');
-		console.log("failed01")
-	}
-	else {
+	try{
+		if (!req.is("application/json")){
+			res.status(415)
+			res.send("Content-Type must be application/json")
+			console.error("Error: Not a json")
+			return
+		}
+
+
+		const username = req.body.username;
+		const password = req.body.password;
 		
-		dbq.createUser(username,await hashPassword(password));
-		res.status(201)
-		res.send('201: Successfully created.');
+
+		if (invalidUsername(username)){
+			res.status(422)
+			res.send(`Username must be between ${minUsernameLength} to ${maxUsernameLength} characters.`);
+		}else if (invalidPassword(password)){
+			res.status(422)
+			res.send('Password must be between 12 to 64 characters.');
+		}else {
+			const parsedUsername = username.toLowerCase()
+			if (null != dbq.getUser(parsedUsername)){
+				res.status(409)
+				res.send('Username is already taken.');
+				console.error("409: Username is already taken.")
+				return
+			}
+			dbq.createUser(parsedUsername,await hashPassword(password));
+			res.status(201)
+			res.send('Successfully created.');
+		}
+	}catch (err){
+		res.status(500)
+		console.error("500: ", err.message)
+		res.send("Internal server error")
 	}
+	
 });
 
 app.use((req, res) => {

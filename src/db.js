@@ -21,7 +21,7 @@ export function createUser(username, password) {
 			.run(username, password);
 		return info.lastInsertRowid;
 	} catch (err) {
-		if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') {
+		if (err.code === 'SQLITE_CONSTRAINT_PRIMARY_KEY') {
 			return console.error('Duplicate entry:', err.message);
 		}
 		else {
