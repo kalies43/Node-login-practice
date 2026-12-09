@@ -18,7 +18,7 @@ const DUMMYHASH = await hashPassword(randomBytes(32))
 async function hashPassword(plainPassword) {
 	const options = {
     	type: argon.argon2id, 
-    	memoryCost: 18555,     
+    	memoryCost: 19456,     
     	timeCost: 2,           
     	parallelism: 2,        
     	hashLength: 32         
@@ -75,15 +75,16 @@ app.post('/api/login', async (req,res) => {
 		}
 
 
-		const username = req.body.username;
+		const rawUsername = req.body.username;
 		const password = req.body.password;
 
 
-		if (invalidUsername(username) || invalidPassword(password)){
+		if (invalidUsername(rawUsername) || invalidPassword(password)){
 			res.status(400)
 			res.send("Please fill the required fields.")
 			return
 		}
+		const username = rawUsername.toLowerCase();
 		const storedData = dbq.getUser(username)
 
 		if (storedData != null){
@@ -136,7 +137,12 @@ app.post('/api/register', async (req, res) => {
 				console.error("409: Username is already taken.")
 				return
 			}
-			dbq.createUser(parsedUsername,await hashPassword(password));
+			const createdUser = dbq.createUser(parsedUsername, await hashPassword(password));
+			if (createdUser === false) {
+				res.status(409)
+				res.send('Username is already taken.');
+				return
+			}
 			res.status(201)
 			res.send('Successfully created.');
 		}

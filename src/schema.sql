@@ -1,6 +1,6 @@
 
 CREATE TABLE IF NOT EXISTS users(
-	username    TEXT PRIMARY KEY,
+	username    TEXT NOT NULL PRIMARY KEY,
 	password   TEXT NOT NULL,
 	created_at  TEXT DEFAULT CURRENT_TIMESTAMP
 );
