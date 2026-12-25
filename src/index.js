@@ -69,7 +69,7 @@ app.post('/api/login', async (req,res) => {
 	try {
 		if (!req.is("application/json")){
 			res.status(415)
-			res.send("Content-Type must be application/json")
+			res.json("Content-Type must be application/json")
 			console.error("Error: Not a json")
 			return
 		}
@@ -81,7 +81,7 @@ app.post('/api/login', async (req,res) => {
 
 		if (invalidUsername(rawUsername) || invalidPassword(password)){
 			res.status(400)
-			res.send("Please fill the required fields.")
+			res.json("Please fill the required fields.")
 			return
 		}
 		const username = rawUsername.toLowerCase();
@@ -91,20 +91,20 @@ app.post('/api/login', async (req,res) => {
 			const validatePassword = await verifyPassword(storedData.password, password)
 			if (validatePassword){
 				res.status(200)
-				res.send("Logged In")
+				res.json("Logged In")
 			}else {
 				res.status(401)
-				res.send("Invalid username or password.")
+				res.json("Invalid username or password.")
 			}
 		}else {
 			const stall = await argon.verify(DUMMYHASH, password)
 			res.status(401)
-			res.send("Invalid username or password.")
+			res.json("Invalid username or password.")
 		}
 	}catch (err) {
 		res.status(500)
 		console.error("500: ", err.message)
-		res.send("500: Internal server error")
+		res.json("500: Internal server error")
 	}
 });
 
@@ -113,7 +113,7 @@ app.post('/api/register', async (req, res) => {
 	try{
 		if (!req.is("application/json")){
 			res.status(415)
-			res.send("Content-Type must be application/json")
+			res.json("Content-Type must be application/json")
 			console.error("Error: Not a json")
 			return
 		}
@@ -125,38 +125,38 @@ app.post('/api/register', async (req, res) => {
 
 		if (invalidUsername(username)){
 			res.status(422)
-			res.send(`Username must be between ${minUsernameLength} to ${maxUsernameLength} characters.`);
+			res.json(`Username must be between ${minUsernameLength} to ${maxUsernameLength} characters.`);
 		}else if (invalidPassword(password)){
 			res.status(422)
-			res.send('Password must be between 12 to 64 characters.');
+			res.json('Password must be between 12 to 64 characters.');
 		}else {
 			const parsedUsername = username.toLowerCase()
 			if (null != dbq.getUser(parsedUsername)){
 				res.status(409)
-				res.send('Username is already taken.');
+				res.json('Username is already taken.');
 				console.error("409: Username is already taken.")
 				return
 			}
 			const createdUser = dbq.createUser(parsedUsername, await hashPassword(password));
 			if (createdUser === false) {
 				res.status(409)
-				res.send('Username is already taken.');
+				res.json('Username is already taken.');
 				return
 			}
 			res.status(201)
-			res.send('Successfully created.');
+			res.json('Successfully created.');
 		}
 	}catch (err){
 		res.status(500)
 		console.error("500: ", err.message)
-		res.send("Internal server error")
+		res.json("Internal server error")
 	}
 	
 });
 
 app.use((req, res) => {
 	res.status(404);
-	res.send('404: Page or subdirectory not found');
+	res.json('404: Page or subdirectory not found');
 });
 
 app.listen(PORT, () => {
