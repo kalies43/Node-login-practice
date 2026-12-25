@@ -1,0 +1,224 @@
+/* Shared styles for the practice login project. No external resources. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f1f4f7;
+  --surface: #ffffff;
+  --text: #16202a;
+  --muted: #475563;
+  --border: #aeb9c4;
+  --accent: #0b5cad;
+  --accent-hover: #094a8d;
+  --accent-text: #ffffff;
+  --focus: #0b5cad;
+  --disabled-bg: #d9dfe5;
+  --disabled-text: #56636f;
+  --error: #a3171f;
+  --success: #17692f;
+
+  --radius: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161c;
+    --surface: #1a212a;
+    --text: #e8edf2;
+    --muted: #a9b5c1;
+    --border: #44505c;
+    --accent: #7ab3f2;
+    --accent-hover: #9cc6f6;
+    --accent-text: #0a1622;
+    --focus: #9cc6f6;
+    --disabled-bg: #2a333d;
+    --disabled-text: #8996a3;
+    --error: #ff9a9f;
+    --success: #7fdc98;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* Form */
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit; /* keeps text at 16px+ so iOS doesn't zoom on focus */
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+button:disabled {
+  color: var(--disabled-text);
+  background: var(--disabled-bg);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+/* Visible focus */
+
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Result message (filled in later) */
+
+.message {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  font-weight: 600;
+}
+
+.message.error {
+  color: var(--error);
+}
+
+.message.success {
+  color: var(--success);
+}
+
+.switch {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Home page */
+
+.links {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: block;
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.links a:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+#status {
+  margin: 0;
+  color: var(--muted);
+}
+
+#status:empty {
+  display: none;
+}
+
+@media (max-width: 30rem) {
+  body {
+    place-items: start center;
+    padding: 0.75rem;
+  }
+
+  main {
+    padding: 1.25rem;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+}
