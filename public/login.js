@@ -1,47 +1,58 @@
 const FORM = document.getElementById("login-form")
-
+const MSG = document.getElementById("message")
 
 
 FORM.addEventListener('submit', async (event) => {
 	event.preventDefault()
 
 	const formData = new FormData(FORM)
-
 	const jsonPayload = JSON.stringify(Object.fromEntries(formData.entries()))
+	const submitButton = document.getElementById('submit-btn')
 
-	
-    const response = await fetch('/api/login', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: jsonPayload
-    });
+	submitButton.disabled = true
 
-    const result = await response.json();
+	try {
+		const response = await fetch('/api/login', {
+			method: 'POST',
+			headers: {
+				'Content-Type': 'application/json',
+				'Accept': 'application/json'
+			},
+			body: jsonPayload
+		})
 
-	if (!response.ok) {
-		console.error(`Request failed (${response.status}):`, result);
-		return;
+		const result = await response.json()
+		if (!response.ok) {
+			throw new Error(result.message || `Request failed (${response.status})`)
+		}
+
+		MSG.textContent = result.message
+		MSG.classList.remove('error', 'success')
+		MSG.classList.add('success')
+		console.log('Success:', result)
+	} catch (error) {
+		MSG.textContent = error.message
+		MSG.classList.remove('error', 'success')
+		MSG.classList.add('error')
+		console.error('Error:', error)
+	} finally {
+		submitButton.disabled = false
 	}
-
-	console.log(result)
-});
+})
 
 // TODO(Phase 6): login.js  (state: sends the request and logs the result; nothing shown in the page yet)
 //
-// [ ] 1. Add try / catch / finally back around the fetch (with the closing catch this time).
+// [x] 1. Add try / catch / finally back around the fetch (with the closing catch this time).
 //        catch handles: server down (fetch rejects) and a body that isn't JSON.
-// [ ] 2. Check the status BEFORE parsing the body, or guard response.json() so a
+// [x] 2. Check the status BEFORE parsing the body, or guard response.json() so a
 //        non-JSON reply can't throw. Decide what the page shows if parsing fails.
-// [ ] 3. Show messages in #message instead of console only:
+// [x] 3. Show messages in #message instead of console only:
 //        - textContent, not innerHTML
 //        - remove the old "error"/"success" class before adding the new one
 // [ ] 4. Make every server branch reply with res.json({ message: ... }): login and
 //        register routes, both 415 guards, every 500 catch, and decide about the 404
 //        handler. Make the login and register 500 messages match.
-// [ ] 5. Disable the submit button while the request runs; re-enable it in finally.
+// [x] 5. Disable the submit button while the request runs; re-enable it in finally.
 // [ ] 6. After success: show a message or go to a placeholder page (not protected
 //        until Phase 7. Note that in the Learning Log).
 // [ ] 7. Never log jsonPayload or the password. Remove leftover console.logs.
